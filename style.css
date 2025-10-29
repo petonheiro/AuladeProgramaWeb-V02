@@ -1,0 +1,277 @@
+/* ------------------------------
+SISTEMA DE DESIGN
+------------------------------ */
+
+/* Variáveis (Design System) */
+:root {
+  /* Paleta de cores */
+  --cor-primaria: #0077b6;
+  --cor-primaria-clara: #00b4d8;
+  --cor-secundaria: #ffb703;
+  --cor-secundaria-escura: #fb8500;
+  --cor-neutra-1: #f8f9fa;
+  --cor-neutra-2: #e9ecef;
+  --cor-neutra-3: #dee2e6;
+  --cor-texto: #212529;
+
+  /* Tipografia */
+  --fonte-principal: 'Poppins', sans-serif;
+  --fonte-secundaria: 'Open Sans', sans-serif;
+
+  /* Tamanhos de fonte (hierarquia tipográfica) */
+  --fs-xxl: 2.5rem;
+  --fs-xl: 2rem;
+  --fs-lg: 1.5rem;
+  --fs-md: 1.125rem;
+  --fs-sm: 0.875rem;
+
+  /* Espaçamento modular (8px scale) */
+  --esp-1: 8px;
+  --esp-2: 16px;
+  --esp-3: 24px;
+  --esp-4: 32px;
+  --esp-5: 48px;
+  --esp-6: 64px;
+
+  /* Outros */
+  --radius: 12px;
+  --sombras: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------------
+ESTILO GLOBAL
+------------------------------ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  color: var(--cor-texto);
+  background-color: var(--cor-neutra-1);
+  line-height: 1.6;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: var(--cor-primaria);
+}
+a:hover {
+  color: var(--cor-primaria-clara);
+}
+
+/* Cabeçalhos */
+h1, h2, h3, h4, h5 {
+  font-family: var(--fonte-secundaria);
+  margin-bottom: var(--esp-2);
+}
+
+/* Layout principal com Grid (12 colunas) */
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--esp-3);
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ------------------------------
+NAVEGAÇÃO
+------------------------------ */
+header {
+  background-color: var(--cor-primaria);
+  color: white;
+  padding: var(--esp-2);
+}
+
+header h1 {
+  font-size: var(--fs-lg);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: var(--esp-2);
+}
+
+nav a {
+  color: white;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--cor-secundaria);
+}
+
+/* Menu responsivo */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 4px;
+  transition: all 0.3s;
+}
+
+/* Dropdown */
+nav ul li {
+  position: relative;
+}
+
+nav ul li ul {
+  display: none;
+  position: absolute;
+  background: white;
+  color: black;
+  padding: var(--esp-2);
+  border-radius: var(--radius);
+  box-shadow: var(--sombras);
+}
+
+nav ul li:hover ul {
+  display: block;
+}
+
+/* ------------------------------
+COMPONENTES
+------------------------------ */
+
+/* Cards */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--sombras);
+  padding: var(--esp-3);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Botões */
+button, .btn {
+  background: var(--cor-secundaria);
+  border: none;
+  color: white;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+}
+
+button:hover, .btn:hover {
+  background: var(--cor-secundaria-escura);
+}
+
+button:disabled {
+  background: var(--cor-neutra-3);
+  cursor: not-allowed;
+}
+
+/* Formulários */
+form {
+  background: white;
+  padding: var(--esp-4);
+  border-radius: var(--radius);
+  box-shadow: var(--sombras);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+input, select {
+  padding: var(--esp-2);
+  border: 1px solid var(--cor-neutra-3);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+}
+
+input:focus {
+  border-color: var(--cor-primaria);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 119, 182, 0.2);
+}
+
+/* Feedback (alerts, modals, badges) */
+.alert {
+  padding: var(--esp-2);
+  border-radius: var(--radius);
+  margin-top: var(--esp-2);
+}
+
+.alert.sucesso { background: #d8f3dc; color: #1b4332; }
+.alert.erro { background: #ffccd5; color: #800f2f; }
+
+.badge {
+  background: var(--cor-secundaria);
+  color: white;
+  border-radius: 50px;
+  padding: 4px 12px;
+  font-size: var(--fs-sm);
+}
+
+/* ------------------------------
+RESPONSIVIDADE (5 breakpoints)
+------------------------------ */
+
+@media (max-width: 1200px) {
+  .container {
+    width: 95%;
+  }
+}
+
+@media (max-width: 992px) {
+  nav ul {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: var(--cor-primaria);
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    border-radius: var(--radius);
+    padding: var(--esp-3);
+  }
+
+  nav ul.mostrar {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 576px) {
+  h1 {
+    font-size: var(--fs-lg);
+  }
+  button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  body {
+    font-size: var(--fs-sm);
+  }
+}
